@@ -1,0 +1,30 @@
+{
+  "name": "campus-attend",
+  "version": "1.0.0",
+  "description": "University attendance tracking web application",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "public:tunnel": "ngrok http http://localhost:3000",
+    "public": "concurrently -n SERVER,TUNNEL -c cyan,magenta \"node server/index.js\" \"npm:public:tunnel\""
+  },
+  "keywords": [
+    "attendance",
+    "university",
+    "express"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.8.0",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "ngrok": "^5.0.0-beta.2"
+  }
+}

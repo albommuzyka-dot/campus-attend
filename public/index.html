@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Attend Pro</title>
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <nav class="topbar" aria-label="Основная навигация">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">CA</div>
+          <div class="brand-text">
+            <p class="brand-title">Campus Attend Pro</p>
+            <p class="brand-subtitle">Университетская система посещаемости</p>
+          </div>
+        </div>
+
+        <div class="topbar-links">
+          <a class="topbar-link" href="#loginPanel">Вход</a>
+          <a class="topbar-link" href="#appPanel">Панель</a>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Система посещаемости университета</p>
+          <h1>Campus Attend Pro</h1>
+          <p>
+            Авторизация, роли, дисциплины, занятия, журнал посещаемости и
+            управленческие отчеты в одном веб-приложении.
+          </p>
+        </div>
+        <div class="hero-side">
+          <div class="credential-box">
+            <h2>Демо-доступ</h2>
+            <p><strong>Администратор:</strong> <span id="adminCreds">загрузка...</span></p>
+            <p><strong>Преподаватель:</strong> <span id="teacherCreds">загрузка...</span></p>
+            <button id="showQrBtn" type="button" class="ghost-button qr-trigger">
+              Показать QR-код для Android
+            </button>
+            <div id="qrPanel" class="qr-panel hidden" aria-live="polite">
+              <img id="qrImage" alt="QR-код для открытия сайта на Android" />
+              <p>Сканируйте код камерой телефона</p>
+              <a id="qrUrl" href="#" target="_blank" rel="noreferrer noopener"></a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="app-grid">
+        <section id="loginPanel" class="panel">
+          <div class="section-head">
+            <h2>Вход в систему</h2>
+            <p>Используйте тестовые учетные данные или создайте новых пользователей под администратором.</p>
+          </div>
+
+          <form id="loginForm" class="stack-form">
+            <label>
+              Email
+              <input id="loginEmail" type="email" required />
+            </label>
+            <label>
+              Пароль
+              <input id="loginPassword" type="password" required />
+            </label>
+            <button type="submit">Войти</button>
+          </form>
+          <p id="loginMessage" class="muted"></p>
+        </section>
+
+        <section id="appPanel" class="panel panel-hidden">
+          <div class="section-head section-head-row">
+            <div>
+              <h2>Рабочее пространство</h2>
+              <p id="currentUser">Пользователь не авторизован</p>
+            </div>
+            <button id="logoutBtn" class="ghost-button" type="button">Выйти</button>
+          </div>
+
+          <div class="tabs">
+            <button type="button" class="tab active" data-tab="dashboard">Обзор</button>
+            <button type="button" class="tab admin-only" data-tab="users">Пользователи</button>
+            <button type="button" class="tab admin-only" data-tab="groups">Группы</button>
+            <button type="button" class="tab admin-only" data-tab="subjects">Дисциплины</button>
+            <button type="button" class="tab" data-tab="attendance">Посещаемость</button>
+            <button type="button" class="tab" data-tab="sessions">Занятия</button>
+          </div>
+
+          <div id="tab-dashboard" class="tab-panel active">
+            <div id="summaryCards" class="summary-grid"></div>
+            <div class="panel-subgrid">
+              <article class="subpanel">
+                <h3>Последние занятия</h3>
+                <div id="recentSessions"></div>
+              </article>
+              <article class="subpanel">
+                <h3>Статусы посещаемости</h3>
+                <div id="statusTotals"></div>
+              </article>
+            </div>
+          </div>
+
+          <div id="tab-users" class="tab-panel">
+            <div class="split">
+              <form id="userForm" class="stack-form">
+                <label>
+                  ФИО
+                  <input id="userFullName" type="text" required />
+                </label>
+                <label>
+                  Email
+                  <input id="userEmail" type="email" required />
+                </label>
+                <label>
+                  Пароль
+                  <input id="userPassword" type="password" required />
+                </label>
+                <label>
+                  Роль
+                  <select id="userRole">
+                    <option value="teacher">Преподаватель</option>
+                    <option value="admin">Администратор</option>
+                  </select>
+                </label>
+                <button type="submit">Создать пользователя</button>
+              </form>
+              <div id="usersList" class="collection"></div>
+            </div>
+          </div>
+
+          <div id="tab-groups" class="tab-panel">
+            <div class="split">
+              <form id="groupForm" class="stack-form">
+                <label>
+                  Название группы
+                  <input id="groupName" type="text" required />
+                </label>
+                <label>
+                  Куратор
+                  <input id="groupCurator" type="text" required />
+                </label>
+                <button type="submit">Создать группу</button>
+              </form>
+              <div id="groupsList" class="collection"></div>
+            </div>
+          </div>
+
+          <div id="tab-subjects" class="tab-panel">
+            <div class="split">
+              <form id="subjectForm" class="stack-form">
+                <label>
+                  Дисциплина
+                  <input id="subjectName" type="text" required />
+                </label>
+                <label>
+                  Преподаватель
+                  <select id="subjectTeacher"></select>
+                </label>
+                <button type="submit">Назначить дисциплину</button>
+              </form>
+              <div id="subjectsList" class="collection"></div>
+            </div>
+          </div>
+
+          <div id="tab-attendance" class="tab-panel">
+            <form id="attendanceForm" class="attendance-grid">
+              <label>
+                Группа
+                <select id="attendanceGroup" required></select>
+              </label>
+              <label>
+                Дисциплина
+                <select id="attendanceSubject" required></select>
+              </label>
+              <label>
+                Дата
+                <input id="attendanceDate" type="date" required />
+              </label>
+              <label class="span-2">
+                Комментарий
+                <input id="attendanceNotes" type="text" placeholder="Например, контрольная работа" />
+              </label>
+              <button type="submit">Сохранить занятие</button>
+            </form>
+            <div id="attendanceTable" class="table-wrap empty">
+              Выберите группу и дисциплину, чтобы отметить посещаемость.
+            </div>
+          </div>
+
+          <div id="tab-sessions" class="tab-panel">
+            <div id="sessionsList" class="collection"></div>
+          </div>
+
+          <p id="appMessage" class="muted"></p>
+        </section>
+      </main>
+    </div>
+
+    <template id="attendanceRowTemplate">
+      <tr>
+        <td class="student-name"></td>
+        <td class="student-code"></td>
+        <td>
+          <select class="status-select">
+            <option value="present">Присутствовал</option>
+            <option value="late">Опоздал</option>
+            <option value="absent">Отсутствовал</option>
+            <option value="excused">Уважительная причина</option>
+          </select>
+        </td>
+      </tr>
+    </template>
+
+    <script src="/app.js"></script>
+  </body>
+</html>

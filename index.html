@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Attend</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <nav class="topbar" aria-label="Основная навигация">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">CA</div>
+          <div class="brand-text">
+            <p class="brand-title">Campus Attend</p>
+            <p class="brand-subtitle">Журнал посещаемости</p>
+          </div>
+        </div>
+
+        <div class="topbar-links">
+          <a class="topbar-link" href="#groups">Группы</a>
+          <a class="topbar-link" href="#attendance">Журнал</a>
+          <a class="topbar-link" href="#stats">Статистика</a>
+          <a class="topbar-link" href="#data">Данные</a>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Учет посещаемости университета</p>
+          <h1>Campus Attend</h1>
+          <p class="hero-copy">
+            Ведение групп, журнал занятий, отметка присутствия и быстрый анализ
+            посещаемости студентов в одном интерфейсе.
+          </p>
+        </div>
+        <div class="hero-card">
+          <div class="metric">
+            <span id="groupsCount">0</span>
+            <p>групп в системе</p>
+          </div>
+          <div class="metric">
+            <span id="studentsCount">0</span>
+            <p>студентов</p>
+          </div>
+          <div class="metric">
+            <span id="attendanceRate">0%</span>
+            <p>средняя посещаемость</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="panel" id="groups">
+          <div class="section-heading">
+            <h2>Группы и студенты</h2>
+            <p>Добавляйте академические группы и состав студентов.</p>
+          </div>
+
+          <form id="groupForm" class="stack-form">
+            <label>
+              Название группы
+              <input id="groupName" type="text" placeholder="Например, ИВТ-101" required />
+            </label>
+            <label>
+              Куратор / преподаватель
+              <input id="groupCurator" type="text" placeholder="ФИО ответственного" required />
+            </label>
+            <button type="submit">Создать группу</button>
+          </form>
+
+          <div id="groupsList" class="groups-list"></div>
+        </section>
+
+        <section class="panel panel-wide" id="attendance">
+          <div class="section-heading">
+            <h2>Журнал посещаемости</h2>
+            <p>Выберите группу, укажите дисциплину и отмечайте статус каждого студента.</p>
+          </div>
+
+          <form id="attendanceForm" class="attendance-toolbar">
+            <label>
+              Группа
+              <select id="attendanceGroup" required></select>
+            </label>
+            <label>
+              Дисциплина
+              <input id="attendanceSubject" type="text" placeholder="Базы данных" required />
+            </label>
+            <label>
+              Дата занятия
+              <input id="attendanceDate" type="date" required />
+            </label>
+            <button type="submit">Сохранить отметки</button>
+          </form>
+
+          <div id="attendanceTableWrap" class="table-wrap empty-state">
+            Выберите или создайте группу, чтобы открыть журнал.
+          </div>
+        </section>
+
+        <section class="panel" id="stats">
+          <div class="section-heading">
+            <h2>Статистика</h2>
+            <p>Быстрая аналитика по текущему состоянию журнала.</p>
+          </div>
+          <div id="statsCards" class="stats-grid"></div>
+        </section>
+
+        <section class="panel" id="data">
+          <div class="section-heading">
+            <h2>Данные</h2>
+            <p>Резервное копирование и перенос между устройствами.</p>
+          </div>
+          <div class="data-actions">
+            <button id="exportBtn" type="button">Экспорт JSON</button>
+            <label class="file-input">
+              Импорт JSON
+              <input id="importInput" type="file" accept="application/json" />
+            </label>
+            <button id="seedBtn" type="button" class="ghost">Заполнить демо-данными</button>
+            <button id="resetBtn" type="button" class="danger">Очистить всё</button>
+          </div>
+          <div id="toast" class="toast" aria-live="polite"></div>
+        </section>
+      </main>
+    </div>
+
+    <template id="studentRowTemplate">
+      <tr>
+        <td class="student-name"></td>
+        <td>
+          <select class="status-select">
+            <option value="present">Присутствовал</option>
+            <option value="late">Опоздал</option>
+            <option value="absent">Отсутствовал</option>
+            <option value="excused">Уважительная причина</option>
+          </select>
+        </td>
+      </tr>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
